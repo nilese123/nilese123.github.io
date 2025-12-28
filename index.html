@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engerman Educational Consulting, LLC | ESL & Bilingual Excellence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, .brand-font { font-family: 'Fraunces', serif; }
+        .warm-gradient { background: linear-gradient(135deg, #1e1b4b 0%, #7c2d12 100%); }
+        .glass { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(8px); }
+        .chart-container { position: relative; height: 350px; width: 100%; }
+    </style>
+</head>
+<body class="bg-[#fafaf9] text-slate-900">
+
+    <nav class="sticky top-0 z-50 bg-white/90 border-b border-orange-100 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-indigo-950 flex items-center gap-2 brand-font">
+                <i data-lucide="book-open-check" class="text-orange-600"></i>
+                Engerman
+            </div>
+            <div class="hidden md:flex gap-10 font-semibold text-slate-600 items-center">
+                <a href="#impact" class="hover:text-orange-700 transition">Impact Data</a>
+                <a href="#testimonials" class="hover:text-orange-700 transition">Testimonials</a>
+                <a href="#payment" class="hover:text-orange-700 transition">Investment</a>
+                <a href="#contact" class="bg-orange-700 text-white px-6 py-2.5 rounded-full hover:bg-orange-800 transition shadow-lg shadow-orange-900/20">Consult Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="warm-gradient text-white py-24 px-6 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-white/5 -skew-x-12 transform translate-x-20"></div>
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <span class="inline-block py-1 px-4 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-200 text-sm font-bold tracking-widest uppercase mb-6">Expert ESL & Bilingual Guidance</span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-tight">Engerman Educational Consulting, LLC</h1>
+            <p class="text-xl md:text-2xl opacity-90 mb-10 max-w-3xl mx-auto leading-relaxed font-light">
+                Bridging the achievement gap through specialized dual-language strategies and streamlined school partnerships.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#impact" class="bg-white text-indigo-950 px-10 py-4 rounded-2xl font-bold text-lg hover:bg-orange-50 transition-all shadow-xl">Explore the Infographic</a>
+                <a href="#contact" class="border-2 border-white/30 hover:bg-white/10 px-10 py-4 rounded-2xl font-bold text-lg transition-all">Request a Proposal</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="impact" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-3 gap-16 mb-20 items-center">
+                <div class="lg:col-span-1">
+                    <h2 class="text-4xl font-bold text-indigo-950 mb-6 leading-snug">The Power of Partnership</h2>
+                    <p class="text-slate-600 text-lg mb-8">Data shows that dual-language education isn't just a cultural asset—it's an academic powerhouse. When coupled with expert consulting, growth is exponential.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border-l-4 border-orange-500">
+                            <i data-lucide="trending-up" class="text-orange-600"></i>
+                            <span class="font-bold text-indigo-900">+35% Growth in Literacy</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border-l-4 border-indigo-500">
+                            <i data-lucide="zap" class="text-indigo-600"></i>
+                            <span class="font-bold text-indigo-900">Accelerated Reclassification</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-[2rem] shadow-xl border border-slate-100">
+                        <h3 class="text-lg font-bold mb-6 text-slate-800 uppercase tracking-wider">Dual Language vs. Standard</h3>
+                        <div class="chart-container">
+                            <canvas id="achievementChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-[2rem] shadow-xl border border-slate-100">
+                        <h3 class="text-lg font-bold mb-6 text-slate-800 uppercase tracking-wider">Growth with Engerman Consulting</h3>
+                        <div class="chart-container">
+                            <canvas id="consultantChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-24 px-6 bg-slate-50 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="text-4xl font-bold text-indigo-950 mb-12">Hear From Our Partners</h2>
+
+            <div class="relative w-full overflow-hidden">
+                <div id="testimonial-carousel" class="flex transition-transform duration-700 ease-in-out">
+                    <div class="w-full flex-shrink-0 p-8 bg-white rounded-3xl shadow-xl border border-slate-100">
+                        <p class="text-xl italic text-slate-700 mb-8 leading-relaxed">"Engerman Educational Consulting transformed our approach to ESL. Their guidance led to a significant increase in student engagement and reclassification rates. Truly invaluable!"</p>
+                        <div class="flex items-center justify-center gap-4">
+                            <img src="https://via.placeholder.com/60/FF7F50/FFFFFF?text=AD" alt="Client Avatar" class="w-16 h-16 rounded-full object-cover border-2 border-orange-400 shadow">
+                            <div>
+                                <p class="font-bold text-indigo-900 text-lg">Dr. Ava Dubois</p>
+                                <p class="text-slate-500 text-sm">Superintendent, Coastal School District</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full flex-shrink-0 p-8 bg-white rounded-3xl shadow-xl border border-slate-100">
+                        <p class="text-xl italic text-slate-700 mb-8 leading-relaxed">"Our teachers feel more equipped and confident than ever. Engerman's professional development workshops were incredibly practical and inspiring. We've seen a tangible difference in the classroom."</p>
+                        <div class="flex items-center justify-center gap-4">
+                            <img src="https://via.placeholder.com/60/6A5ACD/FFFFFF?text=MB" alt="Client Avatar" class="w-16 h-16 rounded-full object-cover border-2 border-indigo-400 shadow">
+                            <div>
+                                <p class="font-bold text-indigo-900 text-lg">Mr. Miguel Benitez</p>
+                                <p class="text-slate-500 text-sm">ESL Department Head, Metro High School</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full flex-shrink-0 p-8 bg-white rounded-3xl shadow-xl border border-slate-100">
+                        <p class="text-xl italic text-slate-700 mb-8 leading-relaxed">"The data doesn't lie. Since partnering with Engerman, our dual-language program has become a model for other districts. Their strategic insights are unparalleled."</p>
+                        <div class="flex items-center justify-center gap-4">
+                            <img src="https://via.placeholder.com/60/20B2AA/FFFFFF?text=SR" alt="Client Avatar" class="w-16 h-16 rounded-full object-cover border-2 border-emerald-400 shadow">
+                            <div>
+                                <p class="font-bold text-indigo-900 text-lg">Dr. Sarah Rahman</p>
+                                <p class="text-slate-500 text-sm">Principal, Harmony Elementary</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 flex justify-center gap-3 py-4">
+                    <button class="carousel-dot w-3 h-3 bg-orange-300 rounded-full hover:bg-orange-400 transition" data-index="0"></button>
+                    <button class="carousel-dot w-3 h-3 bg-slate-300 rounded-full hover:bg-slate-400 transition" data-index="1"></button>
+                    <button class="carousel-dot w-3 h-3 bg-slate-300 rounded-full hover:bg-slate-400 transition" data-index="2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="payment" class="py-24 px-6 bg-indigo-950 text-white rounded-t-[3rem] md:rounded-t-[5rem]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Service Packages</h2>
+                <p class="text-indigo-200 max-w-xl mx-auto">Select a partnership level that fits your district's specific needs and budget.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="bg-white/5 border border-white/10 p-10 rounded-3xl hover:border-orange-500/50 transition group">
+                    <h3 class="text-2xl font-bold mb-4">Strategic Audit</h3>
+                    <div class="text-5xl font-extrabold mb-6 text-orange-400">$3,500 <span class="text-lg font-normal text-indigo-300">/ project</span></div>
+                    <p class="text-indigo-100 mb-8">A deep dive into your current ESL/Bilingual frameworks with a custom roadmap for improvement.</p>
+                    <ul class="space-y-4 mb-10 text-indigo-100">
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-orange-500"></i> Compliance & Program Review</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-orange-500"></i> Resource Allocation Analysis</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-orange-500"></i> 10-Page Action Report</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-xl bg-white text-indigo-950 font-bold hover:bg-orange-500 hover:text-white transition-all">Secure Audit</button>
+                </div>
+
+                <div class="bg-indigo-900 border-2 border-orange-500/50 p-10 rounded-3xl relative shadow-2xl shadow-orange-500/10">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-orange-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Recommended</div>
+                    <h3 class="text-2xl font-bold mb-4">Implementation Partnership</h3>
+                    <div class="text-5xl font-extrabold mb-6 text-orange-400">$15,000 <span class="text-lg font-normal text-indigo-300">/ annual</span></div>
+                    <p class="text-indigo-100 mb-8">Ongoing support to ensure your teachers and administrators thrive in a dual-language environment.</p>
+                    <ul class="space-y-4 mb-10 text-indigo-100">
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-orange-500"></i> Monthly On-Site Coaching</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-orange-500"></i> Quarterly PD Workshops</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-orange-500"></i> Direct Admin Support Line</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-xl bg-orange-600 text-white font-bold hover:bg-orange-500 transition-all">Start Annual Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold text-indigo-950 mb-12">Let's Discuss Your School's Vision</h2>
+            <form class="grid md:grid-cols-2 gap-6 text-left">
+                <div class="space-y-2">
+                    <label class="text-sm font-bold text-slate-700 uppercase">School Representative</label>
+                    <input type="text" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 focus:border-orange-500 outline-none transition" placeholder="Your Name">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-bold text-slate-700 uppercase">Official Email</label>
+                    <input type="email" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 focus:border-orange-500 outline-none transition" placeholder="name@district.org">
+                </div>
+                <div class="md:col-span-2 space-y-2">
+                    <label class="text-sm font-bold text-slate-700 uppercase">Consulting Interest</label>
+                    <textarea rows="4" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 focus:border-orange-500 outline-none transition" placeholder="Tell us about your current ESL/Bilingual program challenges..."></textarea>
+                </div>
+                <button class="md:col-span-2 bg-indigo-950 text-white py-5 rounded-2xl font-bold text-xl hover:bg-indigo-900 shadow-xl transition transform hover:-translate-y-1">Send Message to Engerman Consulting</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-slate-50 py-12 px-6 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto flex flex-col md:row justify-between items-center gap-6">
+            <div class="text-xl font-bold text-indigo-950 brand-font flex items-center gap-2">
+                <i data-lucide="book-open-check" class="text-orange-600"></i>
+                Engerman
+            </div>
+            <p class="text-slate-500 text-sm">&copy; 2024 Engerman Educational Consulting, LLC. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Chart 1: Dual Language Impact
+        new Chart(document.getElementById('achievementChart'), {
+            type: 'line',
+            data: {
+                labels: ['K', 'Gr 2', 'Gr 4', 'Gr 6', 'Gr 8'],
+                datasets: [{
+                    label: 'Dual Language Track',
+                    data: [50, 65, 82, 90, 96],
+                    borderColor: '#ea580c',
+                    backgroundColor: 'rgba(234, 88, 12, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    borderWidth: 4
+                }, {
+                    label: 'Standard ESL Track',
+                    data: [48, 55, 62, 68, 72],
+                    borderColor: '#64748b',
+                    borderDash: [5, 5],
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { font: { weight: 'bold' } } } }
+            }
+        });
+
+        // Chart 2: Consulting Partnership Growth
+        new Chart(document.getElementById('consultantChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Baseline', '6 Months', '12 Months', '18 Months'],
+                datasets: [{
+                    label: 'Student Growth Index',
+                    data: [45, 62, 88, 95],
+                    backgroundColor: ['#1e1b4b', '#312e81', '#4338ca', '#ea580c'],
+                    borderRadius: 12
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, grid: { display: false } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Testimonial Carousel Logic
+        const carousel = document.getElementById('testimonial-carousel');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentIndex = 0;
+
+        function updateCarousel() {
+            const offset = -currentIndex * 100;
+            carousel.style.transform = `translateX(${offset}%)`;
+            dots.forEach((dot, i) => {
+                dot.classList.remove('bg-orange-300', 'bg-slate-300');
+                dot.classList.add(i === currentIndex ? 'bg-orange-300' : 'bg-slate-300');
+            });
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', (event) => {
+                currentIndex = parseInt(event.target.dataset.index);
+                updateCarousel();
+            });
+        });
+
+        // Auto-advance carousel
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % dots.length;
+            updateCarousel();
+        }, 6000); // Change testimonial every 6 seconds
+
+        updateCarousel(); // Initialize carousel position and active dot
+    </script>
+</body>
+</html>
